@@ -1,39 +1,48 @@
-🏎️ Predicting F1 Pit Stops | Kaggle Tabular Playground
-📋 Présentation du Projet
+# Predicting F1 Pit Stops — Kaggle Tabular Playground
 
-Ce projet est dédié à la compétition Kaggle Tabular Playground Series, centrée sur la prédiction de la durée ou de la stratégie des arrêts aux stands en Formule 1. L'objectif est de s'exercer sur des datasets synthétiques complexes qui imitent les comportements réels des écuries.
+[![Kaggle](https://img.shields.io/badge/Kaggle-Tabular%20Playground-20BEFF.svg)](https://www.kaggle.com/competitions)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![GitHub stars](https://img.shields.io/github/stars/Mrsaltyx/Predicting-F1-Pit-Stops)](https://github.com/Mrsaltyx/Predicting-F1-Pit-Stops)
 
-L'enjeu technique réside dans la capacité à extraire des signaux pertinents à partir de données tabulaires tout en optimisant le compromis entre performance du modèle et temps d'inférence.
-🚀 Objectifs Techniques
+Pipeline de Machine Learning pour prédire les arrêts aux stands en Formule 1, sur des données synthétiques à haute fidélité imitant les comportements réels des écuries.
 
-    Feature Engineering : Création de variables métier liées à l'usure des pneumatiques, la dégradation de l'essence et les deltas de performance par tour.
+## Ce que fait le projet
 
-    Modélisation : Comparaison de modèles de Gradient Boosting (XGBoost, LightGBM, CatBoost) et potentiellement d'approches de Deep Learning tabulaire.
+- Feature engineering métier : variables liées à l'usure des pneumatiques, à la dégradation de l'essence et aux deltas de performance par tour.
+- Compare les modèles de Gradient Boosting de référence sur données tabulaires : LightGBM, XGBoost et CatBoost.
+- Recherche d'hyperparamètres par optimisation bayésienne (Optuna).
+- Validation robuste par Cross-Validation stratifiée (Stratified K-Fold) pour éviter le sur-apprentissage.
+- Ensembling par stacking ou blending pour maximiser le score final.
 
-    Optimisation : Recherche d'hyperparamètres via optimisation bayésienne (Optuna).
+## Prérequis
 
-🛠️ Stack Technique
+- Python 3.10 ou plus récent
+- Les jeux de données de la compétition
 
-    Langage : Python
+## Installation
 
-    Data Science : Pandas, NumPy, Scikit-learn
+```bash
+git clone https://github.com/Mrsaltyx/Predicting-F1-Pit-Stops.git
+cd Predicting-F1-Pit-Stops
 
-    Modèles : LightGBM, XGBoost
+pip install pandas numpy scikit-learn lightgbm xgboost optuna jupyter
+```
 
-    Tracking : MLflow ou Weights & Biases (pour le suivi des expérimentations)
+## Utilisation
 
-    Environnement : Docker (pour la reproductibilité)
+Les analyses et prototypes sont dans le répertoire `Predicting f1/`. Ouvrir les notebooks avec Jupyter :
 
-📂 Structure du Répertoire
-Plaintext
+```bash
+jupyter notebook
+```
 
-├── notebooks/          # Exploratory Data Analysis (EDA) & Prototypes
-└── README.md
+## Structure du projet
 
-📈 Méthodologie
+```text
+Predicting-F1-Pit-Stops/
+  Predicting f1/  # Notebooks : EDA, feature engineering, modélisation, ensembling
+```
 
-    EDA : Analyse de la distribution des données synthétiques et détection d'éventuels artefacts.
+## État du projet
 
-    Validation : Mise en place d'une stratégie de Cross-Validation robuste (Stratified K-Fold) pour éviter le surapprentissage.
-
-    Ensembling : Utilisation de techniques de Stacking ou de Blending pour maximiser le score final.
+- Pipeline de Gradient Boosting fonctionnel, optimisation Optuna en cours d'affinage.
