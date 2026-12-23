@@ -1,0 +1,19 @@
+# Données et artefacts lourds (compétition Kaggle, voir README)
+data/
+output/
+*.csv
+!sample_*.csv
+
+# Secrets / environnement
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/

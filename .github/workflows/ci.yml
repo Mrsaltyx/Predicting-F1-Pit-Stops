@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate notebook JSON syntax
+        run: |
+          python - <<'EOF'
+          import glob
+          import json
+          import sys
+
+          files = sorted(glob.glob("**/*.ipynb", recursive=True))
+          if not files:
+              print("No notebooks found.")
+          failed = False
+          for path in files:
+              try:
+                  with open(path, encoding="utf-8") as fh:
+                      nb = json.load(fh)
+                  assert "cells" in nb, "missing 'cells' key"
+                  print(f"OK  {path} ({len(nb['cells'])} cells)")
+              except Exception as exc:
+                  print(f"FAIL {path}: {exc}")
+                  failed = True
+          sys.exit(1 if failed else 0)
+          EOF
+
+      - name: Compile Python scripts
+        run: python -m compileall -q -x '\.venv' .
